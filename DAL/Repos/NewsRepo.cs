@@ -1,55 +1,53 @@
 ﻿using DAL.Models;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
 
 namespace DAL.Repos
 {
     public class NewsRepo
     {
-        static CategoryDBContext db;
-        static NewsRepo()
+        private readonly CategoryDBContext _db;
+        
+        public NewsRepo(CategoryDBContext db)
         {
-            db = new CategoryDBContext();
+            _db = db;
         }
-        public static List<News> Get()
+        
+        public List<News> Get()
         {
-            return db.News.ToList();
+            return _db.News.ToList();
+        }
+        
+        public News? Get(int id)
+        {
+            return _db.News.Find(id);
+        }
+        
+        public bool Create(News news)
+        {
+            _db.News.Add(news);
+            return _db.SaveChanges() > 0;
+        }
 
-        }
-        public static News Get(int id)
-        {
-            return db.News.Find(id);
-        }
-        public static bool Create(News news)
-        {
-            db.News.Add(news);
-            return db.SaveChanges() > 0;
-        }
-
-        public static bool Update(News news)
+        public bool Update(News news)
         {
             var exempp = Get(news.Id);
-            db.Entry(exempp).CurrentValues.SetValues(news);
-            return db.SaveChanges() > 0;
+            if (exempp != null)
+            {
+                _db.Entry(exempp).CurrentValues.SetValues(news);
+                return _db.SaveChanges() > 0;
+            }
+            return false;
         }
-        public static bool Delete(int id)
+        
+        public bool Delete(int id)
         {
             var exemp = Get(id);
-            db.News.Remove(exemp);
-            return db.SaveChanges() > 0;
-        }
-
-        public static bool Update(object data)
-        {
-            throw new NotImplementedException();
-        }
-
-        public static bool Create(object data)
-        {
-            throw new NotImplementedException();
+            if (exemp != null)
+            {
+                _db.News.Remove(exemp);
+                return _db.SaveChanges() > 0;
+            }
+            return false;
         }
     }
 }

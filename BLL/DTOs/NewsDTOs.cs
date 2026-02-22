@@ -1,10 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations.Schema;
+﻿using System.ComponentModel.DataAnnotations.Schema;
 using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using DAL.Models;
 
 namespace BLL.DTOs
@@ -16,17 +11,17 @@ namespace BLL.DTOs
 
         [Required]
         [StringLength(50)]
-        public string Title { get; set; }
+        public string Title { get; set; } = string.Empty;
 
         [Required]
         [StringLength(50)]
-        public string Description { get; set; }
+        public string Description { get; set; } = string.Empty;
 
         public int CID { get; set; }
         [Required]
         public int Data { get; set; }
         [ForeignKey("CID")]
-        public virtual Category Category { get; set; }
+        public virtual Category? Category { get; set; }
     }
 }
 
