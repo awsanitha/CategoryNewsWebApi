@@ -1,48 +1,53 @@
-﻿using BLL.DTOs;
+using BLL.DTOs;
 using DAL.Models;
 using DAL.Repos;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 
 namespace BLL.Service
 {
     public class CategoryService
     {
-        public static List<CategoryDTOs> Get()
+        private readonly CategoryRepo _repo;
+        
+        public CategoryService(CategoryRepo repo)
         {
-            var data = CategoryRepo.Get();
+            _repo = repo;
+        }
+        
+        public List<CategoryDTOs> Get()
+        {
+            var data = _repo.Get();
             return Convert(data);
-
-
         }
 
-        public static List<CategoryDTOs> Get10()
+        public List<CategoryDTOs> Get10()
         {
-            var data = from e in CategoryRepo.Get()
+            var data = from e in _repo.Get()
                        where e.Id < 11
                        select e;
             return Convert(data.ToList());
         }
-        public static CategoryDTOs Get(int id)
+        
+        public CategoryDTOs? Get(int id)
         {
-            return Convert(CategoryRepo.Get(id));
+            var category = _repo.Get(id);
+            return category != null ? Convert(category) : null;
         }
 
-        public static bool Create(CategoryDTOs category)
+        public bool Create(CategoryDTOs category)
         {
             var data = Convert(category);
-            return CategoryRepo.Create(data);
+            return _repo.Create(data);
         }
-        public static bool Update(CategoryDTOs category)
+        
+        public bool Update(CategoryDTOs category)
         {
             var data = Convert(category);
-            return CategoryRepo.Update(data);
+            return _repo.Update(data);
         }
 
-        public static bool Delete(int id)
+        public bool Delete(int id)
         {
-            return CategoryRepo.Delete(id);
+            return _repo.Delete(id);
         }
 
         static List<CategoryDTOs> Convert(List<Category> category)
@@ -63,6 +68,7 @@ namespace BLL.Service
                 Name = category.Name
             };
         }
+        
         private static Category Convert(CategoryDTOs category)
         {
             return new Category()
