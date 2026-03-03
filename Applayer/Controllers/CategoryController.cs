@@ -1,59 +1,60 @@
-﻿using BLL.DTOs;
+using BLL.DTOs;
 using BLL.Service;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Net;
-using System.Net.Http;
-using System.Web.Http;
+using Microsoft.AspNetCore.Mvc;
 
 namespace Applayer.Controllers
 {
-    public class CategoryController : ApiController
+    [ApiController]
+    [Route("api/[controller]")]
+    public class CategoryController : ControllerBase
     {
+        private readonly CategoryService _service;
+        
+        public CategoryController(CategoryService service)
+        {
+            _service = service;
+        }
         
         [HttpGet]
-        [Route("api/category")]
-        public HttpResponseMessage AllCategories()
+        public IActionResult AllCategories()
         {
             try
             {
-                var data = CategoryService.Get();
-                return Request.CreateResponse(HttpStatusCode.OK, data);
+                var data = _service.Get();
+                return Ok(data);
             }
             catch (Exception ex)
             {
-                return Request.CreateResponse(HttpStatusCode.BadRequest, ex.Message);
+                return BadRequest(ex.Message);
             }
         }
-        [HttpGet]
-        [Route("api/categories/{id}")]
-        public HttpResponseMessage Get(int id)
+        
+        [HttpGet("{id}")]
+        public IActionResult Get(int id)
         {
             try
             {
-                var data = CategoryService.Get(id);
-                return Request.CreateResponse(HttpStatusCode.OK, data);
+                var data = _service.Get(id);
+                return Ok(data);
             }
             catch (Exception ex)
             {
-                return Request.CreateResponse(HttpStatusCode.BadRequest, ex.Message);
+                return BadRequest(ex.Message);
             }
         }
-        [HttpPost]
-        [Route("api/categories/add")]
-        public HttpResponseMessage Add(CategoryDTOs category)
+        
+        [HttpPost("add")]
+        public IActionResult Add(CategoryDTOs category)
         {
             try
             {
-                var res = CategoryService.Create(category);
-                return Request.CreateResponse(HttpStatusCode.OK, res);
+                var res = _service.Create(category);
+                return Ok(res);
             }
             catch (Exception ex)
             {
-                return Request.CreateResponse(HttpStatusCode.BadRequest, ex.Message);
+                return BadRequest(ex.Message);
             }
         }
-
     }
 }
