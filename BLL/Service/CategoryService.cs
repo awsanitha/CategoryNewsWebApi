@@ -1,9 +1,8 @@
-﻿using BLL.DTOs;
-using DAL.Models;
-using DAL.Repos;
-using System;
 using System.Collections.Generic;
 using System.Linq;
+using BLL.DTOs;
+using DAL.Models;
+using DAL.Repos;
 
 namespace BLL.Service
 {
@@ -13,8 +12,6 @@ namespace BLL.Service
         {
             var data = CategoryRepo.Get();
             return Convert(data);
-
-
         }
 
         public static List<CategoryDTOs> Get10()
