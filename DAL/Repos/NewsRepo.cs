@@ -1,9 +1,6 @@
-﻿using DAL.Models;
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using DAL.Models;
 
 namespace DAL.Repos
 {
@@ -12,12 +9,11 @@ namespace DAL.Repos
         static CategoryDBContext db;
         static NewsRepo()
         {
-            db = new CategoryDBContext();
+            db = new CategoryDBContext(new Microsoft.EntityFrameworkCore.DbContextOptions<CategoryDBContext>());
         }
         public static List<News> Get()
         {
             return db.News.ToList();
-
         }
         public static News Get(int id)
         {
@@ -44,12 +40,12 @@ namespace DAL.Repos
 
         public static bool Update(object data)
         {
-            throw new NotImplementedException();
+            throw new System.NotImplementedException();
         }
 
         public static bool Create(object data)
         {
-            throw new NotImplementedException();
+            throw new System.NotImplementedException();
         }
     }
 }
