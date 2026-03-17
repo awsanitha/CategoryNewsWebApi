@@ -1,61 +1,63 @@
-﻿using BLL.DTOs;
+using BLL.DTOs;
 using BLL.Service;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Net;
-using System.Net.Http;
-using System.Web.Http;
+using Microsoft.AspNetCore.Mvc;
 
 namespace Applayer.Controllers
 {
-    public class NewsController : ApiController
+    [ApiController]
+    [Route("api/[controller]")]
+    public class NewsController : ControllerBase
     {
-        
-        
-        [HttpGet]
-        [Route("api/news")]
-        public HttpResponseMessage AllNews()
+        private readonly NewsService _service;
+
+        public NewsController(NewsService service)
         {
-            try
-            {
-                var data = NewsService.Get();
-                return Request.CreateResponse(HttpStatusCode.OK, data);
-            }
-            catch (Exception ex)
-            {
-                return Request.CreateResponse(HttpStatusCode.BadRequest, ex.Message);
-            }
+            _service = service;
         }
+
         [HttpGet]
-        [Route("api/news/{id}")]
-        public HttpResponseMessage Get(int id)
+        [Route("/api/news")]
+        public IActionResult AllNews()
         {
             try
             {
-                var data = NewsService.Get(id);
-                return Request.CreateResponse(HttpStatusCode.OK, data);
+                var data = _service.Get();
+                return Ok(data);
             }
             catch (Exception ex)
             {
-                return Request.CreateResponse(HttpStatusCode.BadRequest, ex.Message);
-            }
-        }
-        [HttpPost]
-        [Route("api/news/add")]
-        public HttpResponseMessage Add(NewsDTOs news)
-        {
-            try
-            {
-                var res = NewsService.Create(news);
-                return Request.CreateResponse(HttpStatusCode.OK, res);
-            }
-            catch (Exception ex)
-            {
-                return Request.CreateResponse(HttpStatusCode.BadRequest, ex.Message);
+                return BadRequest(ex.Message);
             }
         }
 
+        [HttpGet]
+        [Route("/api/news/{id}")]
+        public IActionResult Get(int id)
+        {
+            try
+            {
+                var data = _service.Get(id);
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
+        [HttpPost]
+        [Route("/api/news/add")]
+        public IActionResult Add(NewsDTOs news)
+        {
+            try
+            {
+                var res = _service.Create(news);
+                return Ok(res);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
     }
 }
-
