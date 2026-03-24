@@ -1,7 +1,6 @@
 ﻿using BLL.DTOs;
 using DAL.Models;
 using DAL.Repos;
-using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -9,40 +8,47 @@ namespace BLL.Service
 {
     public class CategoryService
     {
-        public static List<CategoryDTOs> Get()
+        private readonly CategoryRepo repo;
+
+        public CategoryService(CategoryRepo categoryRepo)
         {
-            var data = CategoryRepo.Get();
-            return Convert(data);
-
-
+            repo = categoryRepo;
         }
 
-        public static List<CategoryDTOs> Get10()
+        public List<CategoryDTOs> Get()
         {
-            var data = from e in CategoryRepo.Get()
+            var data = repo.Get();
+            return Convert(data);
+        }
+
+        public List<CategoryDTOs> Get10()
+        {
+            var data = from e in repo.Get()
                        where e.Id < 11
                        select e;
             return Convert(data.ToList());
         }
-        public static CategoryDTOs Get(int id)
+
+        public CategoryDTOs Get(int id)
         {
-            return Convert(CategoryRepo.Get(id));
+            return Convert(repo.Get(id));
         }
 
-        public static bool Create(CategoryDTOs category)
+        public bool Create(CategoryDTOs category)
         {
             var data = Convert(category);
-            return CategoryRepo.Create(data);
-        }
-        public static bool Update(CategoryDTOs category)
-        {
-            var data = Convert(category);
-            return CategoryRepo.Update(data);
+            return repo.Create(data);
         }
 
-        public static bool Delete(int id)
+        public bool Update(CategoryDTOs category)
         {
-            return CategoryRepo.Delete(id);
+            var data = Convert(category);
+            return repo.Update(data);
+        }
+
+        public bool Delete(int id)
+        {
+            return repo.Delete(id);
         }
 
         static List<CategoryDTOs> Convert(List<Category> category)
@@ -63,6 +69,7 @@ namespace BLL.Service
                 Name = category.Name
             };
         }
+
         private static Category Convert(CategoryDTOs category)
         {
             return new Category()

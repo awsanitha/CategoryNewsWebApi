@@ -1,91 +1,89 @@
 ﻿using BLL.DTOs;
 using DAL.Models;
 using DAL.Repos;
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace BLL.Service
 {
     public class NewsService
     {
-            public static List<NewsDTOs> Get()
-            {
-                var data = NewsRepo.Get();
-                return Convert(data);
+        private readonly NewsRepo repo;
 
-
-            }
-
-            public static List<NewsDTOs> Get10()
-            {
-                var data = from e in NewsRepo.Get()
-                           where e.Id < 11
-                           select e;
-                return Convert(data.ToList());
-            }
-            public static NewsDTOs Get(int id)
-            {
-                return Convert(NewsRepo.Get(id));
-            }
-
-            public static bool Create(NewsDTOs news)
-            {
-            var data = Convert(news);
-                return NewsRepo.Create(data);
-            }
-
-        private static object Convert(NewsDTOs news)
+        public NewsService(NewsRepo newsRepo)
         {
-            throw new NotImplementedException();
+            repo = newsRepo;
         }
 
-        public static bool Update(NewsDTOs news)
-            {
-                var data = Convert(news);
-                return NewsRepo.Update(data);
-            }
-
-            public static bool Delete(int id)
-            {
-                return NewsRepo.Delete(id);
-            }
-
-            static List<NewsDTOs> Convert(List<News> news)
-            {
-                var data = new List<NewsDTOs>();
-                foreach (News news1 in news)
-                {
-                    data.Add(Convert(news1));
-                }
-                return data;
-            }
-
-            static NewsDTOs Convert(News news)
-            {
-                return new NewsDTOs()
-                {
-                    Id = news.Id,
-                     Title = news.Title,
-                    Description = news.Description,
-                    CID = news.CID,
-                    Data = news.Data
-             
-                };
-            }
-        private static Category Convert(CategoryDTOs category)
+        public List<NewsDTOs> Get()
         {
-            return new Category()
+            var data = repo.Get();
+            return Convert(data);
+        }
+
+        public List<NewsDTOs> Get10()
+        {
+            var data = from e in repo.Get()
+                       where e.Id < 11
+                       select e;
+            return Convert(data.ToList());
+        }
+
+        public NewsDTOs Get(int id)
+        {
+            return Convert(repo.Get(id));
+        }
+
+        public bool Create(NewsDTOs news)
+        {
+            var data = Convert(news);
+            return repo.Create(data);
+        }
+
+        public bool Update(NewsDTOs news)
+        {
+            var data = Convert(news);
+            return repo.Update(data);
+        }
+
+        public bool Delete(int id)
+        {
+            return repo.Delete(id);
+        }
+
+        static List<NewsDTOs> Convert(List<News> news)
+        {
+            var data = new List<NewsDTOs>();
+            foreach (News news1 in news)
             {
-                Id = category.Id,
-                Name = category.Name
+                data.Add(Convert(news1));
+            }
+            return data;
+        }
+
+        static NewsDTOs Convert(News news)
+        {
+            return new NewsDTOs()
+            {
+                Id = news.Id,
+                Title = news.Title,
+                Description = news.Description,
+                CID = news.CID,
+                Data = news.Data
             };
         }
 
-
-
+        private static News Convert(NewsDTOs news)
+        {
+            return new News()
+            {
+                Id = news.Id,
+                Title = news.Title,
+                Description = news.Description,
+                CID = news.CID,
+                Data = news.Data
+            };
+        }
     }
-    }
+}
 
