@@ -1,61 +1,55 @@
-﻿using BLL.DTOs;
+using Microsoft.AspNetCore.Mvc;
+using BLL.DTOs;
 using BLL.Service;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Net;
-using System.Net.Http;
-using System.Web.Http;
 
 namespace Applayer.Controllers
 {
-    public class NewsController : ApiController
+    [ApiController]
+    public class NewsController : ControllerBase
     {
-        
-        
         [HttpGet]
         [Route("api/news")]
-        public HttpResponseMessage AllNews()
+        public IActionResult AllNews()
         {
             try
             {
                 var data = NewsService.Get();
-                return Request.CreateResponse(HttpStatusCode.OK, data);
+                return Ok(data);
             }
             catch (Exception ex)
             {
-                return Request.CreateResponse(HttpStatusCode.BadRequest, ex.Message);
+                return BadRequest(ex.Message);
             }
         }
+
         [HttpGet]
         [Route("api/news/{id}")]
-        public HttpResponseMessage Get(int id)
+        public IActionResult Get(int id)
         {
             try
             {
                 var data = NewsService.Get(id);
-                return Request.CreateResponse(HttpStatusCode.OK, data);
+                return Ok(data);
             }
             catch (Exception ex)
             {
-                return Request.CreateResponse(HttpStatusCode.BadRequest, ex.Message);
+                return BadRequest(ex.Message);
             }
         }
+
         [HttpPost]
         [Route("api/news/add")]
-        public HttpResponseMessage Add(NewsDTOs news)
+        public IActionResult Add(NewsDTOs news)
         {
             try
             {
                 var res = NewsService.Create(news);
-                return Request.CreateResponse(HttpStatusCode.OK, res);
+                return Ok(res);
             }
             catch (Exception ex)
             {
-                return Request.CreateResponse(HttpStatusCode.BadRequest, ex.Message);
+                return BadRequest(ex.Message);
             }
         }
-
     }
 }
-
