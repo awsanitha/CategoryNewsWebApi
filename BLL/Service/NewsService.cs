@@ -1,91 +1,82 @@
-﻿using BLL.DTOs;
+using BLL.DTOs;
 using DAL.Models;
 using DAL.Repos;
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace BLL.Service
 {
     public class NewsService
     {
-            public static List<NewsDTOs> Get()
-            {
-                var data = NewsRepo.Get();
-                return Convert(data);
+        private readonly NewsRepo _repo;
 
-
-            }
-
-            public static List<NewsDTOs> Get10()
-            {
-                var data = from e in NewsRepo.Get()
-                           where e.Id < 11
-                           select e;
-                return Convert(data.ToList());
-            }
-            public static NewsDTOs Get(int id)
-            {
-                return Convert(NewsRepo.Get(id));
-            }
-
-            public static bool Create(NewsDTOs news)
-            {
-            var data = Convert(news);
-                return NewsRepo.Create(data);
-            }
-
-        private static object Convert(NewsDTOs news)
+        public NewsService(NewsRepo repo)
         {
-            throw new NotImplementedException();
+            _repo = repo;
         }
 
-        public static bool Update(NewsDTOs news)
-            {
-                var data = Convert(news);
-                return NewsRepo.Update(data);
-            }
-
-            public static bool Delete(int id)
-            {
-                return NewsRepo.Delete(id);
-            }
-
-            static List<NewsDTOs> Convert(List<News> news)
-            {
-                var data = new List<NewsDTOs>();
-                foreach (News news1 in news)
-                {
-                    data.Add(Convert(news1));
-                }
-                return data;
-            }
-
-            static NewsDTOs Convert(News news)
-            {
-                return new NewsDTOs()
-                {
-                    Id = news.Id,
-                     Title = news.Title,
-                    Description = news.Description,
-                    CID = news.CID,
-                    Data = news.Data
-             
-                };
-            }
-        private static Category Convert(CategoryDTOs category)
+        public List<NewsDTOs> Get()
         {
-            return new Category()
+            return Convert(_repo.Get());
+        }
+
+        public List<NewsDTOs> Get10()
+        {
+            var data = _repo.Get().Where(e => e.Id < 11).ToList();
+            return Convert(data);
+        }
+
+        public NewsDTOs? Get(int id)
+        {
+            var item = _repo.Get(id);
+            return item == null ? null : Convert(item);
+        }
+
+        public bool Create(NewsDTOs news)
+        {
+            return _repo.Create(Convert(news));
+        }
+
+        public bool Update(NewsDTOs news)
+        {
+            return _repo.Update(Convert(news));
+        }
+
+        public bool Delete(int id)
+        {
+            return _repo.Delete(id);
+        }
+
+        private static List<NewsDTOs> Convert(List<News> newsList)
+        {
+            var data = new List<NewsDTOs>();
+            foreach (var n in newsList)
+                data.Add(Convert(n));
+            return data;
+        }
+
+        private static NewsDTOs Convert(News news)
+        {
+            return new NewsDTOs
             {
-                Id = category.Id,
-                Name = category.Name
+                Id = news.Id,
+                Title = news.Title,
+                Description = news.Description,
+                CID = news.CID,
+                Data = news.Data
             };
         }
 
-
-
+        private static News Convert(NewsDTOs dto)
+        {
+            return new News
+            {
+                Id = dto.Id,
+                Title = dto.Title,
+                Description = dto.Description,
+                CID = dto.CID,
+                Data = dto.Data
+            };
+        }
     }
-    }
-
+}

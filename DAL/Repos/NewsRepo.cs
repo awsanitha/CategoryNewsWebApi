@@ -1,55 +1,48 @@
-﻿using DAL.Models;
-using System;
+using DAL.Models;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace DAL.Repos
 {
     public class NewsRepo
     {
-        static CategoryDBContext db;
-        static NewsRepo()
-        {
-            db = new CategoryDBContext();
-        }
-        public static List<News> Get()
-        {
-            return db.News.ToList();
+        private readonly CategoryDBContext _db;
 
-        }
-        public static News Get(int id)
+        public NewsRepo(CategoryDBContext db)
         {
-            return db.News.Find(id);
-        }
-        public static bool Create(News news)
-        {
-            db.News.Add(news);
-            return db.SaveChanges() > 0;
+            _db = db;
         }
 
-        public static bool Update(News news)
+        public List<News> Get()
         {
-            var exempp = Get(news.Id);
-            db.Entry(exempp).CurrentValues.SetValues(news);
-            return db.SaveChanges() > 0;
-        }
-        public static bool Delete(int id)
-        {
-            var exemp = Get(id);
-            db.News.Remove(exemp);
-            return db.SaveChanges() > 0;
+            return _db.News.ToList();
         }
 
-        public static bool Update(object data)
+        public News? Get(int id)
         {
-            throw new NotImplementedException();
+            return _db.News.Find(id);
         }
 
-        public static bool Create(object data)
+        public bool Create(News news)
         {
-            throw new NotImplementedException();
+            _db.News.Add(news);
+            return _db.SaveChanges() > 0;
+        }
+
+        public bool Update(News news)
+        {
+            var existing = Get(news.Id);
+            if (existing == null) return false;
+            _db.Entry(existing).CurrentValues.SetValues(news);
+            return _db.SaveChanges() > 0;
+        }
+
+        public bool Delete(int id)
+        {
+            var existing = Get(id);
+            if (existing == null) return false;
+            _db.News.Remove(existing);
+            return _db.SaveChanges() > 0;
         }
     }
 }
