@@ -1,7 +1,6 @@
-﻿using BLL.DTOs;
+using BLL.DTOs;
 using DAL.Models;
 using DAL.Repos;
-using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -9,67 +8,61 @@ namespace BLL.Service
 {
     public class CategoryService
     {
-        public static List<CategoryDTOs> Get()
+        private readonly CategoryRepo _repo;
+
+        public CategoryService(CategoryRepo repo)
         {
-            var data = CategoryRepo.Get();
+            _repo = repo;
+        }
+
+        public List<CategoryDTOs> Get()
+        {
+            return Convert(_repo.Get());
+        }
+
+        public List<CategoryDTOs> Get10()
+        {
+            var data = _repo.Get().Where(e => e.Id < 11).ToList();
             return Convert(data);
-
-
         }
 
-        public static List<CategoryDTOs> Get10()
+        public CategoryDTOs? Get(int id)
         {
-            var data = from e in CategoryRepo.Get()
-                       where e.Id < 11
-                       select e;
-            return Convert(data.ToList());
-        }
-        public static CategoryDTOs Get(int id)
-        {
-            return Convert(CategoryRepo.Get(id));
+            var item = _repo.Get(id);
+            return item == null ? null : Convert(item);
         }
 
-        public static bool Create(CategoryDTOs category)
+        public bool Create(CategoryDTOs category)
         {
-            var data = Convert(category);
-            return CategoryRepo.Create(data);
-        }
-        public static bool Update(CategoryDTOs category)
-        {
-            var data = Convert(category);
-            return CategoryRepo.Update(data);
+            return _repo.Create(Convert(category));
         }
 
-        public static bool Delete(int id)
+        public bool Update(CategoryDTOs category)
         {
-            return CategoryRepo.Delete(id);
+            return _repo.Update(Convert(category));
         }
 
-        static List<CategoryDTOs> Convert(List<Category> category)
+        public bool Delete(int id)
+        {
+            return _repo.Delete(id);
+        }
+
+        private static List<CategoryDTOs> Convert(List<Category> categories)
         {
             var data = new List<CategoryDTOs>();
-            foreach (Category categoryes in category)
-            {
-                data.Add(Convert(categoryes));
-            }
+            foreach (var c in categories)
+                data.Add(Convert(c));
             return data;
         }
 
-        static CategoryDTOs Convert(Category category)
+        private static CategoryDTOs Convert(Category category)
         {
-            return new CategoryDTOs()
-            {
-                Id = category.Id,
-                Name = category.Name
-            };
+            return new CategoryDTOs { Id = category.Id, Name = category.Name };
         }
-        private static Category Convert(CategoryDTOs category)
+
+        private static Category Convert(CategoryDTOs dto)
         {
-            return new Category()
-            {
-                Id = category.Id,
-                Name = category.Name
-            };
+            return new Category { Id = dto.Id, Name = dto.Name };
         }
     }
 }

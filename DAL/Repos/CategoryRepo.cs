@@ -1,50 +1,49 @@
-﻿using DAL.Models;
-using System;
+using DAL.Models;
+using Microsoft.EntityFrameworkCore;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace DAL.Repos
 {
     public class CategoryRepo
     {
-            static CategoryDBContext db;
-            static CategoryRepo()
-            {
-                db = new CategoryDBContext();
-            }
-            public static List<Category> Get()
-            {
-                return db.Categories.ToList();
-               
-            }
-            public static Category Get(int id)
-            {
-                return db.Categories.Find(id);
-            }
-            public static bool Create(Category catago)
-            {
-                db.Categories.Add(catago);
-                return db.SaveChanges() > 0;
-            }
+        private readonly CategoryDBContext _db;
 
-            public static bool Update(Category catago)
-            {
-                var exempp = Get(catago.Id);
-                db.Entry(exempp).CurrentValues.SetValues(catago);
-                return db.SaveChanges() > 0;
-            }
-            public static bool Delete(int id)
-            {
-                var exemp = Get(id);
-                db.Categories.Remove(exemp);
-                return db.SaveChanges() > 0;
-            }
-
-        public static bool Create(object data)
+        public CategoryRepo(CategoryDBContext db)
         {
-            throw new NotImplementedException();
+            _db = db;
+        }
+
+        public List<Category> Get()
+        {
+            return _db.Categories.ToList();
+        }
+
+        public Category? Get(int id)
+        {
+            return _db.Categories.Find(id);
+        }
+
+        public bool Create(Category category)
+        {
+            _db.Categories.Add(category);
+            return _db.SaveChanges() > 0;
+        }
+
+        public bool Update(Category category)
+        {
+            var existing = Get(category.Id);
+            if (existing == null) return false;
+            _db.Entry(existing).CurrentValues.SetValues(category);
+            return _db.SaveChanges() > 0;
+        }
+
+        public bool Delete(int id)
+        {
+            var existing = Get(id);
+            if (existing == null) return false;
+            _db.Categories.Remove(existing);
+            return _db.SaveChanges() > 0;
         }
     }
 }
