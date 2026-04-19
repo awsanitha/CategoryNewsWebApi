@@ -6,7 +6,7 @@ namespace DAL.Migrations
     using System.Data.Entity.Migrations.Infrastructure;
     using System.Resources;
     
-    [GeneratedCode("EntityFramework.Migrations", "6.4.4")]
+    [GeneratedCode("EntityFramework.Migrations", "6.5.1")]
     public sealed partial class InitDB : IMigrationMetadata
     {
         private readonly ResourceManager Resources = new ResourceManager(typeof(InitDB));
