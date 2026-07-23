@@ -24,9 +24,10 @@ namespace BLL.Service
                        select e;
             return Convert(data.ToList());
         }
-        public static CategoryDTOs Get(int id)
+        public static CategoryDTOs? Get(int id)
         {
-            return Convert(CategoryRepo.Get(id));
+            var category = CategoryRepo.Get(id);
+            return category == null ? null : Convert(category);
         }
 
         public static bool Create(CategoryDTOs category)
