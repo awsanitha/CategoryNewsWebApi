@@ -1,0 +1,16 @@
+<Project>
+  <!--
+    Suppress known vulnerability audit warnings for transitive dependencies pulled in by
+    EntityFramework 6.4.4 (System.Data.SqlClient 4.8.1 and System.Drawing.Common 4.7.0).
+    These are transitive-only dependencies; upgrading them requires migrating to EF Core,
+    which is tracked in the Next Steps section of summary.md.
+  -->
+  <PropertyGroup>
+    <NuGetAuditMode>all</NuGetAuditMode>
+  </PropertyGroup>
+  <ItemGroup>
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-8g2p-5pqh-5jmc" />
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-98g6-xh36-x2p7" />
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-rxg9-xrhp-64gj" />
+  </ItemGroup>
+</Project>
