@@ -1,59 +1,56 @@
-﻿using BLL.DTOs;
+using BLL.DTOs;
 using BLL.Service;
+using Microsoft.AspNetCore.Mvc;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Net;
-using System.Net.Http;
-using System.Web.Http;
 
 namespace Applayer.Controllers
 {
-    public class CategoryController : ApiController
+    [ApiController]
+    public class CategoryController : ControllerBase
     {
-        
         [HttpGet]
         [Route("api/category")]
-        public HttpResponseMessage AllCategories()
+        public IActionResult AllCategories()
         {
             try
             {
                 var data = CategoryService.Get();
-                return Request.CreateResponse(HttpStatusCode.OK, data);
+                return Ok(data);
             }
             catch (Exception ex)
             {
-                return Request.CreateResponse(HttpStatusCode.BadRequest, ex.Message);
+                return BadRequest(ex.Message);
             }
         }
+
         [HttpGet]
         [Route("api/categories/{id}")]
-        public HttpResponseMessage Get(int id)
+        public IActionResult Get(int id)
         {
             try
             {
                 var data = CategoryService.Get(id);
-                return Request.CreateResponse(HttpStatusCode.OK, data);
+                return Ok(data);
             }
             catch (Exception ex)
             {
-                return Request.CreateResponse(HttpStatusCode.BadRequest, ex.Message);
+                return BadRequest(ex.Message);
             }
         }
+
         [HttpPost]
         [Route("api/categories/add")]
-        public HttpResponseMessage Add(CategoryDTOs category)
+        public IActionResult Add([FromBody] CategoryDTOs category)
         {
             try
             {
                 var res = CategoryService.Create(category);
-                return Request.CreateResponse(HttpStatusCode.OK, res);
+                return Ok(res);
             }
             catch (Exception ex)
             {
-                return Request.CreateResponse(HttpStatusCode.BadRequest, ex.Message);
+                return BadRequest(ex.Message);
             }
         }
-
     }
 }

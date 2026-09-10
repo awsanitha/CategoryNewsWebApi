@@ -68,7 +68,7 @@ namespace BLL.Service
             return new Category()
             {
                 Id = category.Id,
-                Name = category.Name
+                Name = category.Name ?? string.Empty
             };
         }
     }
